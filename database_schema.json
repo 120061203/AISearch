@@ -1,0 +1,40 @@
+{
+  "web_pages": {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "url": "TEXT UNIQUE NOT NULL",
+    "title": "TEXT",
+    "content": "TEXT",
+    "description": "TEXT",
+    "keywords": "TEXT",
+    "last_crawled": "DATETIME",
+    "status_code": "INTEGER",
+    "content_hash": "TEXT",
+    "created_at": "DATETIME DEFAULT CURRENT_TIMESTAMP",
+    "updated_at": "DATETIME DEFAULT CURRENT_TIMESTAMP"
+  },
+  "index_table": {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "word": "TEXT NOT NULL",
+    "page_id": "INTEGER NOT NULL",
+    "frequency": "INTEGER DEFAULT 1",
+    "positions": "TEXT",
+    "created_at": "DATETIME DEFAULT CURRENT_TIMESTAMP",
+    "foreign_key": "(page_id) REFERENCES web_pages (id)"
+  },
+  "crawler_queue": {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "url": "TEXT UNIQUE NOT NULL",
+    "priority": "INTEGER DEFAULT 1",
+    "status": "TEXT DEFAULT 'pending'",
+    "depth": "INTEGER DEFAULT 0",
+    "created_at": "DATETIME DEFAULT CURRENT_TIMESTAMP",
+    "processed_at": "DATETIME"
+  },
+  "search_history": {
+    "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+    "query": "TEXT NOT NULL",
+    "results_count": "INTEGER",
+    "searched_at": "DATETIME DEFAULT CURRENT_TIMESTAMP",
+    "ip_address": "TEXT"
+  }
+}
